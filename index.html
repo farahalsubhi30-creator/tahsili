@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تحصيلي كمي - رياضيات ثالث ثانوي</title>
+<style>
+:root{--bg:#0b1020;--cd:#121a30;--ln:#25304f;--tx:#e8ecf8;--mu:#94a0c0;--ac:#2f5bea;--gd:#f5b73b;--ok:#22c55e;--bd:#ef4444;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#eef2fb;--cd:#fff;--ln:#d5dcf0;--tx:#142040;--mu:#5a6788}}
+:root[data-theme=dark]{--bg:#0b1020}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body{max-width:520px;margin:0 auto;padding:14px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:16px;padding:16px;margin-bottom:12px}
+h1,h2{margin:0 0 8px}p{color:var(--mu);line-height:1.8;margin:6px 0}
+input{width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid var(--ln);background:transparent;color:var(--tx);font-size:16px}
+button{font:inherit;color:var(--tx);cursor:pointer}
+.b{display:block;width:100%;padding:14px;border-radius:14px;border:1px solid var(--ln);background:var(--ac);color:#fff;font-weight:700;margin-top:10px;font-size:16px}
+.b.g{background:transparent;color:var(--gd);border-color:var(--gd)}
+.b.s{background:var(--cd);color:var(--tx)}
+.av{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:12px 0}
+.av button{font-size:26px;padding:8px 0;border-radius:12px;border:2px solid var(--ln);background:transparent}
+.av .on{border-color:var(--gd)}
+.pill{display:inline-block;padding:6px 12px;border-radius:99px;border:1px solid var(--ac);font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.bar{height:6px;border-radius:9px;background:var(--ln);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--gd));transition:width .25s linear}
+.q{font-size:19px;line-height:1.8;font-weight:700;unicode-bidi:plaintext;text-align:start}
+.o{display:block;width:100%;padding:13px;margin-top:9px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);font-size:17px;unicode-bidi:plaintext;text-align:center}
+.o.ok{background:rgba(34,197,94,.22);border-color:var(--ok)}.o.no{background:rgba(239,68,68,.22);border-color:var(--bd)}
+.cert{border:3px double var(--gd);text-align:center;padding:22px 12px;border-radius:14px}
+.cert b{color:var(--gd);font-size:22px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+.modal .c{max-width:440px;margin:0}
+</style></head><body><div id="app"></div>
+<script>
+const CH=["الفصل 1: تحليل الدوال","الفصل 2: الدوال الأسية واللوغاريتمية","الفصل 3: المتطابقات والمعادلات المثلثية","الفصل 4: القطوع المخروطية"];
+// [سؤال, الخيارات, رقم الإجابة الصحيحة]
+const D=[[
+["مجال الدالة f(x) = √(x − 3) هو:",["x ≥ 3","x > 3","x ≤ 3","جميع الأعداد الحقيقية"],0],
+["الدالة f(x) = x³ − x هي:",["زوجية","فردية","لا زوجية ولا فردية","زوجية وفردية"],1],
+["إذا كانت f(x) = 2x + 1 و g(x) = x²، فإن (f∘g)(3) =",["19","49","13","25"],0],
+["معكوس الدالة f(x) = 3x − 6 هو:",["(x + 6)/3","(x − 6)/3","3x + 6","x/3 − 6"],0],
+["متوسط معدل التغير للدالة f(x) = x² على الفترة [1, 3] يساوي:",["2","4","8","3"],1],
+["عندما x → +∞ فإن f(x) = −2x³ + x تؤول إلى:",["+∞","−∞","0","2"],1],
+["التمثيل البياني للدالة g(x) = (x − 2)² + 3 هو انسحاب للدالة x² بمقدار:",["2 يمينًا و3 للأعلى","2 يسارًا و3 للأعلى","2 يمينًا و3 للأسفل","2 يسارًا و3 للأسفل"],0],
+["الدالة f(x) = 1/(x − 4) عند x = 4 لها عدم اتصال من نوع:",["قفزي","قابل للإزالة","لانهائي","متصلة"],2],
+["مدى الدالة f(x) = |x| − 2 هو:",["y ≥ −2","y ≤ −2","y ≥ 2","جميع الأعداد الحقيقية"],0],
+["القيمة الصغرى للدالة f(x) = x² − 4x تساوي:",["−4","4","−2","2"],0]],[
+["حل المعادلة 2^x = 32 هو:",["4","5","6","16"],1],
+["قيمة log₂ 8 =",["2","3","4","8"],1],
+["قيمة ln(e⁵) =",["5","e","1/5","e⁵"],0],
+["قيمة log 2 + log 5 (للأساس 10) =",["0","1","7","log 7"],1],
+["حل المعادلة log₂(x + 1) = 3 هو:",["7","8","5","9"],0],
+["حل المعادلة 3^(x+1) = 27 هو:",["1","2","3","4"],1],
+["قيمة log₂ 32 − log₂ 4 =",["1","2","3","8"],2],
+["الدالة y = 500(1.05)^t تمثل نموًا أسيًا، فإن معدل النمو يساوي:",["105%","5%","0.05%","500%"],1],
+["مجال الدالة f(x) = ln(x − 2) هو:",["x > 2","x ≥ 2","x < 2","جميع الأعداد الحقيقية"],0],
+["قيمة e^(ln 7) =",["7","e","1/7","7e"],0]],[
+["تبسيط 1 − sin²x يساوي:",["cos²x","sin²x","1","tan²x"],0],
+["قيمة sec²x − tan²x =",["0","1","−1","sec x"],1],
+["إذا كان sin x = 3/5 و x في الربع الأول، فإن sin 2x =",["24/25","6/5","12/25","7/25"],0],
+["قيمة sin 75° =",["(√6 + √2)/4","(√6 − √2)/4","√3/2","1/2"],0],
+["إذا كان sin x = 1/2، فإن cos 2x =",["1/2","1/4","√3/2","0"],0],
+["حل المعادلة sin x = 1/2 في الفترة [0, 2π] هو:",["π/6, 5π/6","π/6, 7π/6","π/3, 2π/3","π/3, 5π/3"],0],
+["حل المعادلة 2cos x − 1 = 0 في الفترة [0, 2π] هو:",["π/6, 5π/6","π/3, 2π/3","2π/3, 4π/3","π/3, 5π/3"],3],
+["حل المعادلة tan x = 1 في الفترة [0, 2π] هو:",["π/4, 3π/4","π/4, 5π/4","π/4, 7π/4","π/2, 3π/2"],1],
+["تبسيط tan x · cos x يساوي:",["sin x","cos x","sec x","1"],0],
+["cos(π/2 − x) تساوي:",["cos x","−sin x","sin x","−cos x"],2]],[
+["بؤرة القطع المكافئ y² = 8x هي:",["(2, 0)","(4, 0)","(0, 2)","(8, 0)"],0],
+["دليل القطع المكافئ x² = 12y هو:",["y = 3","y = −3","x = 3","x = −3"],1],
+["مركز الدائرة x² + y² − 6x + 4y − 3 = 0 هو:",["(3, −2)","(−3, 2)","(3, 2)","(−3, −2)"],0],
+["نصف قطر الدائرة x² + y² − 6x + 4y − 3 = 0 يساوي:",["2","3","4","16"],2],
+["طول المحور الأكبر للقطع الناقص x²/25 + y²/9 = 1 يساوي:",["5","6","10","3"],2],
+["بؤرتا القطع الناقص x²/25 + y²/9 = 1 هما:",["(±4, 0)","(±5, 0)","(±3, 0)","(0, ±4)"],0],
+["الاختلاف المركزي للقطع الناقص x²/25 + y²/9 = 1 يساوي:",["3/5","4/5","5/4","1/5"],1],
+["خطا التقارب للقطع الزائد x²/16 − y²/9 = 1 هما:",["y = ±(4/3)x","y = ±(9/16)x","y = ±(3/4)x","y = ±x"],2],
+["رأسا القطع الزائد x²/16 − y²/9 = 1 هما:",["(±3, 0)","(0, ±4)","(±5, 0)","(±4, 0)"],3],
+["معادلة القطع المكافئ الذي رأسه الأصل وبؤرته (0, 3) هي:",["x² = 12y","y² = 12x","x² = 3y","y² = 3x"],0]]];
+const AV=["🐻","🐧","🦊","🤖","👾","🐼"],T=20;
+let S={name:"",av:3},G=null,tm=null;
+const $=h=>document.getElementById("app").innerHTML=h;
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function about(){const m=document.createElement("div");m.className="modal";m.innerHTML='<div class="c"><h2>عن التطبيق</h2><p>تدريب على اختبار التحصيلي (رياضيات ثالث ثانوي – مسارات – الفصل الدراسي الأول) بنظام نقاط مرتبط بسرعة الحل ودقة الإجابة.</p><p>4 فصول × 10 أسئلة، مع مسار شامل من 40 سؤالًا، وشهادة تكريم عند تحقيق 80% فأكثر.</p><button class="b" onclick="this.closest(\'.modal\').remove()">إغلاق</button></div>';document.body.appendChild(m)}
+function home(){clearInterval(tm);
+$(`<div class="c"><div class="row"><h1>🎯 تحصيلي كمي</h1><button class="pill" style="background:none;color:var(--tx)" onclick="about()">عن التطبيق</button></div>
+<p>تدريب رياضيات ثالث ثانوي يعتمد على سرعة الحل ودقة الإجابة</p>
+<p>اسم الطالب/ة:</p><input id="nm" maxlength="30" placeholder="اكتب اسمك" value="${S.name}">
+<div class="av">${AV.map((a,i)=>`<button class="${i==S.av?'on':''}" onclick="S.av=${i};S.name=nm.value;home()">${a}</button>`).join("")}</div></div>
+<div class="c"><h2>اختر الفصل</h2>${CH.map((c,i)=>`<button class="b s" onclick="go(${i})">${c}</button>`).join("")}
+<button class="b" onclick="go(-1)">التحدي الشامل (40 سؤال)</button></div>`)}
+function go(k){let e=document.getElementById("nm");if(e)S.name=e.value.trim();S.name=S.name||"الطالب";
+let L=k<0?D.flat():D[k];G={k,L:sh(L).map(q=>{let o=q[1].map((t,i)=>[t,i==q[2]]);return{q:q[0],o:sh(o)}}),i:0,pts:0,ok:0};ask()}
+function ask(){clearInterval(tm);const q=G.L[G.i];G.t=T;G.done=0;
+$(`<div class="c"><div class="row"><span class="pill">${G.k<0?'التحدي الشامل':CH[G.k].split(':')[0]} • سؤال ${G.i+1} من ${G.L.length}</span><span class="pill" style="border-color:var(--gd);color:var(--gd)">${S.av>=0?AV[S.av]:''} ${G.pts} نقطة</span></div>
+<div class="row"><span class="pill" id="tt" style="border-color:var(--gd);color:var(--gd)">الوقت: ${T} ث</span></div>
+<div class="bar"><i id="bb" style="width:100%"></i></div>
+<div class="q">${q.q}</div>${q.o.map((o,i)=>`<button class="o" onclick="pick(${i})">${o[0]}</button>`).join("")}<div id="fb" style="margin-top:12px;font-weight:700"></div></div>`);
+tm=setInterval(()=>{G.t-=0.1;if(G.t<=0){pick(-1);return}
+tt.textContent="الوقت: "+G.t.toFixed(1)+" ث";bb.style.width=G.t/T*100+"%"},100)}
+function pick(i){if(G.done)return;G.done=1;clearInterval(tm);const q=G.L[G.i],B=document.querySelectorAll(".o");
+B.forEach((b,j)=>{b.disabled=1;if(q.o[j][1])b.classList.add("ok");else if(j==i)b.classList.add("no")});
+let f=document.getElementById("fb");
+if(i>=0&&q.o[i][1]){const p=100+Math.round(G.t*4);G.pts+=p;G.ok++;f.style.color="var(--ok)";f.textContent="إجابة صحيحة! +"+p+" نقطة"}
+else{f.style.color="var(--bd)";f.textContent=i<0?"انتهى الوقت":"إجابة خاطئة"}
+f.insertAdjacentHTML("afterend",`<button class="b" onclick="nxt()">${G.i+1<G.L.length?'السؤال التالي':'عرض النتيجة'}</button>`)}
+function nxt(){G.i++;G.i<G.L.length?ask():fin()}
+function fin(){const n=G.L.length,pc=Math.round(G.ok/n*100),ok=pc>=80,d=new Date().toLocaleDateString("ar-SA");
+$(`<div class="c" style="text-align:center"><h1>${ok?'🏆 أحسنت!':'💪 استمر بالتدريب'}</h1><p style="font-size:18px">إجابات صحيحة: ${G.ok} من ${n} (${pc}%)</p><p style="font-size:18px;color:var(--gd)">مجموع النقاط: ${G.pts}</p></div>
+${ok?`<div class="c cert"><p>شهادة تكريم</p><b>${AV[S.av]} ${S.name}</b><p>حقق/ت ${pc}% في ${G.k<0?'التحدي الشامل':CH[G.k]}</p><p>رياضيات ثالث ثانوي – ${d}</p></div>`:'<p style="text-align:center">حقق 80% فأكثر لتحصل على الشهادة</p>'}
+<button class="b" onclick="go(${G.k})">إعادة المحاولة</button><button class="b s" onclick="home()">الرئيسية</button>`)}
+home();
+</script></body></html>
